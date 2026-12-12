@@ -514,5 +514,5 @@ The signed message is `keccak256(abi.encodePacked(student, uri, expiry, nonce, n
 - Sessions are HMAC-signed tokens bound to one wallet and valid for 8 hours. Admin actions also require the token's wallet to be the on-chain Registry owner, re-checked every minute.
 - Applicant personal data (email, phone, address, documents) is visible to the admin only. Documents sit in a private bucket and are served by short-lived links.
 - Revocation is on-chain and public. Only the issuing organisation or the NFT owner can revoke, and only the NFT owner can reinstate.
-- Changing the registry (`setRegistry`) changes who is allowed to mint. Do it only with a verified `CertificateRegistry` address.
+- Changing the registry (`setRegistry`) changes who is allowed to mint. Do it only with a valid or verified `CertificateRegistry` address.
 - The approved organisation list and who can mint are decided by the contracts alone. The backend never grants access, so a backend mistake or outage cannot authorise an organisation.
